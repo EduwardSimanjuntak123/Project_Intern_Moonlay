@@ -1,0 +1,33 @@
+{
+  "id": "3c4a1c9d-4f33-4f69-8b9e-6b5f4a25d7f5",
+  "name": "Backend Management Local",
+  "values": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "userId",
+      "value": "1",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "taskId",
+      "value": "1",
+      "type": "default",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment",
+  "_postman_exported_at": "2026-07-16T00:00:00.000Z",
+  "_postman_exported_using": "Copilot"
+}

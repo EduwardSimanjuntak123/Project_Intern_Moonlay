@@ -13,7 +13,7 @@ func New(userController *controller.UserController, taskController *controller.T
 	mux.HandleFunc("POST /api/auth/login", authController.Login)
 	mux.Handle("POST /api/aichatbot/chat", authMiddleware(http.HandlerFunc(aiController.Chat)))
 	mux.Handle("GET /api/users", authMiddleware(http.HandlerFunc(userController.Users)))
-	mux.Handle("POST /api/users", authMiddleware(http.HandlerFunc(userController.Users)))
+	mux.Handle("POST /api/users", http.HandlerFunc(userController.Users))
 	mux.Handle("GET /api/users/{id}", authMiddleware(http.HandlerFunc(userController.UserByID)))
 	mux.Handle("PUT /api/users/{id}", authMiddleware(http.HandlerFunc(userController.UserByID)))
 	mux.Handle("DELETE /api/users/{id}", authMiddleware(http.HandlerFunc(userController.UserByID)))

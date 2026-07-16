@@ -54,13 +54,31 @@ func (c *TaskController) list(w http.ResponseWriter, r *http.Request) {
 		handleDBError(w, err, "gagal mengambil data task")
 		return
 	}
-
-	responses := make([]TaskResponse, 0, len(tasks))
-	for _, task := range tasks {
-		responses = append(responses, c.toResponse(task))
+	type TaskGroupedResponse struct {
+		Pending    []TaskResponse `json:"pending"`
+		InProgress []TaskResponse `json:"in_progress"`
+		Done       []TaskResponse `json:"done"`
+	}
+	grouped := TaskGroupedResponse{
+		Pending:    []TaskResponse{},
+		InProgress: []TaskResponse{},
+		Done:       []TaskResponse{},
 	}
 
-	writeJSON(w, http.StatusOK, map[string]any{"data": responses})
+	for _, task := range tasks {
+		switch task.Status {
+		case "pending":
+			grouped.Pending = append(grouped.Pending, c.toResponse(task))
+		case "in_progress":
+			grouped.InProgress = append(grouped.InProgress, c.toResponse(task))
+		case "done":
+			grouped.Done = append(grouped.Done, c.toResponse(task))
+		}
+	}
+
+	writeJSON(w, http.StatusOK, map[string]any{
+		"data": grouped,
+	})
 }
 
 func (c *TaskController) create(w http.ResponseWriter, r *http.Request) {

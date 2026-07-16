@@ -14,6 +14,7 @@ import (
 )
 
 func Run() error {
+
 	cfg, err := config.Load()
 	if err != nil {
 		return err
@@ -34,7 +35,17 @@ func Run() error {
 	authController := controller.NewAuthController(database, cfg)
 	aiController := aichatbotcontroller.New(database, cfg)
 	authMiddleware := middleware.JWTAuth(cfg.JWTSecret)
-	server := router.New(userController, taskController, authController, aiController, authMiddleware)
+
+	server := router.New(
+		userController,
+		taskController,
+		authController,
+		aiController,
+		authMiddleware,
+	)
+
+	server = middleware.CORS(server)
+	server = middleware.Logger(server)
 
 	address := fmt.Sprintf(":%s", cfg.AppPort)
 	log.Printf("server berjalan di %s", address)
